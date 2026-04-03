@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View web page content by entering a URL">
+    <title>Web Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main>
+        <h1>Web Viewer</h1>
+
+        <div class="input-row">
+            <input type="url" id="url-input" placeholder="Enter a URL (e.g., https://example.com)" autocomplete="off">
+            <button id="load-btn">Load</button>
+        </div>
+
+        <!-- Status message area -->
+        <div id="status-message" class="status-message hidden"></div>
+
+        <!-- Content preview area -->
+        <div id="content-area" class="content-area hidden">
+            <div class="content-header">
+                <h2 id="page-title">Page Content</h2>
+                <button id="close-btn" class="close-btn">✕</button>
+            </div>
+
+            <!-- Iframe to display the webpage -->
+            <iframe id="web-frame" class="web-frame" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+
+        <!-- Alternative text content display when iframe fails -->
+        <div id="text-content" class="text-content hidden">
+            <div class="content-header">
+                <h2>Page Text Content</h2>
+                <button id="close-text-btn" class="close-btn">✕</button>
+            </div>
+            <div id="text-display" class="text-display"></div>
+        </div>
+
+        <p id="empty-message" class="empty-message">Enter a URL above to view its content</p>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

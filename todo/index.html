@@ -1,0 +1,93 @@
+<!--
+    HTML FILE - index.html
+    This is the main structure of our web page.
+    HTML uses tags like <div>, <p>, <h1> to define elements.
+    Think of it like Flutter's widget tree structure.
+-->
+
+<!DOCTYPE html>
+<!-- DOCTYPE tells the browser this is an HTML5 document -->
+
+<html lang="en">
+<!-- <html> is the root element, lang="en" specifies English language -->
+
+<head>
+    <!-- 
+        <head> contains metadata about the page (not visible content)
+        Similar to Flutter's MaterialApp configuration
+    -->
+
+    <!-- charset specifies character encoding (UTF-8 supports most languages) -->
+    <meta charset="UTF-8">
+
+    <!-- viewport meta makes the page responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- description is used by search engines (SEO) -->
+    <meta name="description" content="A simple todo app to manage your tasks">
+
+    <!-- title appears in the browser tab -->
+    <title>My Todos</title>
+
+    <!-- link imports our CSS file for styling (like importing a theme in Flutter) -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- 
+        <body> contains all visible content
+        Everything inside body is what users see
+    -->
+
+    <main>
+        <!-- 
+            <main> is a semantic tag for the main content
+            Similar to Scaffold's body in Flutter
+        -->
+
+        <!-- <h1> is the largest heading (h1-h6 available, h1 is biggest) -->
+        <h1>My Todos</h1>
+
+        <!-- 
+            <div> is a generic container (like Container in Flutter)
+            class="input-row" lets us style this specific div in CSS
+        -->
+        <div class="input-row">
+            <!-- 
+                <input> creates a text field (like TextField in Flutter)
+                - type="text" means it accepts text input
+                - id="todo-input" gives it a unique identifier for JavaScript
+                - placeholder shows hint text when empty
+                - autocomplete="off" disables browser autocomplete suggestions
+            -->
+            <input type="text" id="todo-input" placeholder="Enter a todo..." autocomplete="off">
+
+            <!-- 
+                <button> creates a clickable button (like ElevatedButton in Flutter)
+                id="add-btn" lets JavaScript find and add click behavior to it
+            -->
+            <button id="add-btn">Add</button>
+        </div>
+
+        <!-- 
+            <ul> is an unordered list (like ListView in Flutter)
+            We'll add <li> (list items) here dynamically with JavaScript
+        -->
+        <ul id="todo-list"></ul>
+
+        <!-- 
+            <p> is a paragraph of text (like Text widget in Flutter)
+            This message shows when there are no todos
+        -->
+        <p id="empty-message" class="empty-message">No todos currently</p>
+    </main>
+
+    <!-- 
+        <script> imports our JavaScript file
+        Put at the end of body so HTML loads first before JavaScript runs
+        Similar to initState() running after build() in Flutter
+    -->
+    <script src="app.js"></script>
+</body>
+
+</html>

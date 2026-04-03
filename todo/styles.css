@@ -1,0 +1,278 @@
+/*
+    CSS FILE - styles.css
+    CSS styles how HTML elements look (colors, sizes, spacing, etc.)
+    Think of it like Flutter's ThemeData + individual widget styling combined.
+    
+    CSS Syntax:
+    selector {
+        property: value;
+    }
+    
+    Selectors can be:
+    - Element names: body, h1, p (styles ALL elements of that type)
+    - Classes: .classname (styles elements with class="classname")
+    - IDs: #idname (styles the ONE element with id="idname")
+*/
+
+
+/* ========================================
+   RESET STYLES
+   ======================================== */
+
+/* 
+    * (asterisk) selects ALL elements on the page
+    This resets browser default styles for consistency
+*/
+* {
+    margin: 0;
+    /* Remove default outer spacing */
+    padding: 0;
+    /* Remove default inner spacing */
+    box-sizing: border-box;
+    /* Makes width include padding and border (easier math) */
+}
+
+
+/* ========================================
+   BODY STYLES (The whole page)
+   ======================================== */
+
+/*
+    body styles the entire visible page
+    Like setting properties on your Scaffold or MaterialApp
+*/
+body {
+    /* font-family sets the text font, with fallbacks if first isn't available */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* background-color sets a solid color background */
+    background-color: #f5f5f5;
+    /* Light gray - hex color code */
+
+    /* min-height: 100vh means minimum height is 100% of viewport height */
+    min-height: 100vh;
+
+    /* padding adds space inside the element (like EdgeInsets in Flutter) */
+    padding: 40px 20px;
+    /* 40px top/bottom, 20px left/right */
+}
+
+
+/* ========================================
+   MAIN CONTENT AREA
+   ======================================== */
+
+/*
+    main styles our <main> element
+    Centers content and limits width for readability
+*/
+main {
+    /* max-width prevents content from stretching too wide on large screens */
+    max-width: 500px;
+
+    /* margin: 0 auto centers the element horizontally */
+    /* 0 = no top/bottom margin, auto = equal left/right margin */
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   HEADING STYLES
+   ======================================== */
+
+/*
+    h1 styles the main heading "My Todos"
+*/
+h1 {
+    color: #333;
+    /* Dark gray text color */
+    margin-bottom: 30px;
+    /* Space below the heading */
+}
+
+
+/* ========================================
+   INPUT ROW (Text field + Button container)
+   ======================================== */
+
+/*
+    .input-row styles our container holding the input and button
+    The dot (.) means this is a CLASS selector
+*/
+.input-row {
+    /* display: flex makes children arrange in a row (like Row widget in Flutter) */
+    display: flex;
+
+    /* gap adds space between flex children */
+    gap: 10px;
+
+    /* margin-bottom adds space below this container */
+    margin-bottom: 30px;
+}
+
+
+/* ========================================
+   TEXT INPUT FIELD
+   ======================================== */
+
+/*
+    #todo-input styles the input field
+    The hash (#) means this is an ID selector
+*/
+#todo-input {
+    /* flex: 1 makes this element take up remaining space in the row */
+    flex: 1;
+
+    /* padding is inner spacing (like EdgeInsets.symmetric in Flutter) */
+    padding: 12px 16px;
+    /* 12px top/bottom, 16px left/right */
+
+    /* border defines the outline of the input */
+    border: 1px solid #ccc;
+    /* 1 pixel, solid line, light gray color */
+
+    /* border-radius rounds the corners (like BorderRadius in Flutter) */
+    border-radius: 4px;
+
+    /* font-size sets text size (similar to fontSize in TextStyle) */
+    font-size: 1rem;
+    /* 1rem = default browser font size, usually 16px */
+}
+
+/* ========================================
+   ADD BUTTON
+   ======================================== */
+
+/*
+    #add-btn styles the Add button
+*/
+#add-btn {
+    padding: 12px 24px;
+    /* Inner spacing */
+    background-color: #333;
+    /* Dark gray background */
+    color: white;
+    /* White text */
+    border: none;
+    /* Remove default button border */
+    border-radius: 4px;
+    /* Rounded corners */
+    font-size: 1rem;
+    /* Text size */
+    cursor: pointer;
+    /* Shows hand cursor on hover (indicates clickable) */
+}
+
+/*
+    #add-btn:hover styles the button when mouse hovers over it
+    :hover is a pseudo-class for mouse hover state
+*/
+#add-btn:hover {
+    background-color: #555;
+    /* Lighter gray on hover */
+}
+
+
+/* ========================================
+   TODO LIST
+   ======================================== */
+
+/*
+    #todo-list styles the <ul> element
+*/
+#todo-list {
+    /* list-style: none removes the default bullet points */
+    list-style: none;
+}
+
+
+/* ========================================
+   INDIVIDUAL TODO ITEM
+   ======================================== */
+
+/*
+    .todo-item styles each todo list item
+*/
+.todo-item {
+    /* display: flex arranges checkbox and text in a row */
+    display: flex;
+
+    /* align-items: center vertically centers items */
+    align-items: center;
+
+    /* gap adds space between checkbox and text */
+    gap: 12px;
+
+    /* padding adds space inside each item */
+    padding: 12px 0;
+
+    /* border-bottom adds a line below each item */
+    border-bottom: 1px solid #ddd;
+}
+
+/*
+    .todo-item input[type="checkbox"] styles checkboxes inside todo items
+    This is a combined selector: class + element + attribute
+*/
+.todo-item input[type="checkbox"] {
+    width: 18px;
+    /* Checkbox width */
+    height: 18px;
+    /* Checkbox height */
+    cursor: pointer;
+    /* Hand cursor on hover */
+}
+
+/*
+    .todo-text styles the text part of each todo
+*/
+.todo-text {
+    font-size: 1rem;
+    /* Text size */
+    color: #333;
+    /* Dark gray text */
+}
+
+/*
+    .todo-item.completed .todo-text is a complex selector:
+    - .todo-item.completed = todo-item that ALSO has 'completed' class
+    - .todo-text = the text inside that completed item
+    
+    This styles the text of completed todos
+*/
+.todo-item.completed .todo-text {
+    /* text-decoration: line-through adds strikethrough */
+    text-decoration: line-through;
+
+    color: #999;
+    /* Lighter gray for completed items */
+}
+
+
+/* ========================================
+   EMPTY MESSAGE
+   ======================================== */
+
+/*
+    .empty-message styles the "No todos currently" text
+*/
+.empty-message {
+    color: #999;
+    /* Light gray text */
+    padding: 20px 0;
+    /* Vertical padding */
+}
+
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+/*
+    .hidden is a utility class to hide elements
+    We add/remove this class with JavaScript
+*/
+.hidden {
+    display: none;
+    /* Completely hides the element */
+}
